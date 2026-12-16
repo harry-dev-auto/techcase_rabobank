@@ -1,0 +1,82 @@
+
+<form [formGroup]="loanForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label for="loan">Leenbedrag</label>
+    <input
+      type="number"
+      id="loan"
+      formControlName="loan"
+    />
+    @if (loanForm.get('loan')?.touched && loanForm.get('loan')?.invalid) {
+      <div class="error">
+        @if (loanForm.get('loan')?.hasError('required')) {
+          <p>Leenbedrag is verplicht</p>
+        }
+        @if (loanForm.get('loan')?.hasError('min')) {
+          <p>Leenbedrag moet een positief getal zijn</p>
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <label for="yearlyInterestRate">Jaarlijke rente (%)</label>
+    <input
+      type="number"
+      id="yearlyInterestRate"
+      formControlName="yearlyInterestRate"
+    />
+    @if (loanForm.get('yearlyInterestRate')?.touched && loanForm.get('yearlyInterestRate')?.invalid) {
+      <div class="error">
+        @if (loanForm.get('yearlyInterestRate')?.hasError('required')) {
+          <p>Jaarlijke rente is verplicht</p>
+        }
+        @if (loanForm.get('yearlyInterestRate')?.hasError('min')) {
+          <p>Jaarlijke rente moet een positief getal zijn</p>
+        }
+        @if (loanForm.get('yearlyInterestRate')?.hasError('max')) {
+          <p>Jaarlijke rente mag niet hoger zijn dan 100</p>
+        }
+      </div>
+    }
+  </div>
+
+  <div>
+    <label for="loanTermInYears">Looptijd in jaren</label>
+    <input
+      type="number"
+      id="loanTermInYears"
+      formControlName="loanTermInYears"
+    />
+    @if (loanForm.get('loanTermInYears')?.touched && loanForm.get('loanTermInYears')?.invalid) {
+      <div class="error">
+        @if (loanForm.get('loanTermInYears')?.hasError('required')) {
+          <p>Looptijd in jaren is verplicht</p>
+        }
+        @if (loanForm.get('loanTermInYears')?.hasError('min')) {
+          <p>Looptijd in jaren moet een positief getal zijn</p>
+        }
+        @if (loanForm.get('loanTermInYears')?.hasError('max')) {
+          <p>Looptijd in jaren mag niet hoger zijn dan 30</p>
+        }
+      </div>
+    }
+  </div>
+
+  <button type="submit" [disabled]="loanForm.invalid">
+    Bereken EMI
+  </button>
+
+  @if (loanService.response(); as result) {
+    <div class="result">
+      <p>Per maand moet u €{{ result.emiAmount }} betalen.</p>
+    </div>
+  }
+
+  @if (loanService.errorMessage()) {
+    <div class="error">
+      {{ loanService.errorMessage() }}
+    </div>
+  }
+</form>
